@@ -1,0 +1,16 @@
+# Configura el analizador estático de Dart (se corre con `flutter analyze`).
+
+# Reglas recomendadas para apps Flutter.
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    - build/**
+    - android/**
+
+linter:
+  # Aquí se activan o desactivan reglas. Lista completa: https://dart.dev/lints.
+  # Para una sola línea o archivo usa `// ignore: regla` o `// ignore_for_file: regla`.
+  rules:
+    # avoid_print: false  # Descomentar para desactivar `avoid_print`
+    # prefer_single_quotes: true  # Descomentar para activar `prefer_single_quotes`

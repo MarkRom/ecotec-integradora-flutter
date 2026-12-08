@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tema de la ventana al arrancar el proceso con el modo oscuro del sistema apagado -->
+    <style name="LaunchTheme" parent="@android:style/Theme.Light.NoTitleBar">
+        <!-- Muestra el splash; se quita solo cuando Flutter dibuja su primer cuadro -->
+        <item name="android:windowBackground">@drawable/launch_background</item>
+    </style>
+    <!-- Tema de la ventana desde que arranca el proceso: color mientras carga Flutter y detrás de la UI.
+         Solo se usa con el embedding V2 de Flutter. -->
+    <style name="NormalTheme" parent="@android:style/Theme.Light.NoTitleBar">
+        <item name="android:windowBackground">?android:colorBackground</item>
+    </style>
+</resources>

@@ -1,0 +1,28 @@
+name: explorador_territorial
+description: "Explorador de países, provincias y ciudades"
+publish_to: 'none' # Evita publicar el paquete en pub.dev por error
+
+# version: nombre+número de compilación; en Android son versionName y versionCode.
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.1.0
+
+  cupertino_icons: ^1.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  # Reglas recomendadas; se activan en analysis_options.yaml.
+  flutter_lints: ^6.0.0
+
+flutter:
+
+  # Incluye la fuente de Material Icons.
+  uses-material-design: true
