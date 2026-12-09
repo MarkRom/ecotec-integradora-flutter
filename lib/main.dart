@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'screens/inicio_screen.dart';
+import 'screens/principal_screen.dart';
 import 'services/api_territorial.dart';
 import 'services/base_datos.dart';
 import 'services/cache_local.dart';
@@ -34,7 +34,7 @@ class ExploradorApp extends StatelessWidget {
   Widget build(BuildContext context) {
     const semilla = Colors.teal;
     return MaterialApp(
-      title: 'Explorador territorial',
+      title: 'Clientes y entregas',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: semilla),
@@ -48,7 +48,7 @@ class ExploradorApp extends StatelessWidget {
         useMaterial3: true,
       ),
       themeMode: ThemeMode.system,
-      home: InicioScreen(servicios: servicios),
+      home: PrincipalScreen(servicios: servicios),
     );
   }
 }

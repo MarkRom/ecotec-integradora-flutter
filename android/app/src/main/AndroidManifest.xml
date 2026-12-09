@@ -2,7 +2,7 @@
     <!-- Sin este permiso el APK de release no llega a la API. -->
     <uses-permission android:name="android.permission.INTERNET"/>
     <application
-        android:label="Explorador territorial"
+        android:label="Clientes y entregas"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
