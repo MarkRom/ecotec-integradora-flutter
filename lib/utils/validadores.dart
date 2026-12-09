@@ -31,3 +31,42 @@ String? validarNota(String? valor) {
   }
   return null;
 }
+
+/// Nombre del cliente: obligatorio, de 3 a 60 caracteres.
+String? validarNombreCliente(String? valor) {
+  final texto = (valor ?? '').trim();
+  if (texto.isEmpty) return 'Escribe el nombre del cliente.';
+  if (texto.length < 3) return 'Escribe al menos 3 caracteres.';
+  if (texto.length > 60) return 'Escribe como máximo 60 caracteres.';
+  return null;
+}
+
+/// Quita los espacios y guiones que la gente escribe entre los dígitos.
+String limpiarTelefono(String valor) => valor.replaceAll(RegExp(r'[\s-]'), '');
+
+/// Celular de Ecuador: 10 dígitos que empiezan con 09. Acepta espacios y guiones.
+String? validarTelefono(String? valor) {
+  final texto = limpiarTelefono(valor ?? '');
+  if (texto.isEmpty) return 'Escribe el teléfono del cliente.';
+  if (!RegExp(r'^09\d{8}$').hasMatch(texto)) {
+    return 'Escribe un celular de 10 dígitos que empiece con 09.';
+  }
+  return null;
+}
+
+/// Calle y número: obligatoria, de 5 a 120 caracteres.
+String? validarCalle(String? valor) {
+  final texto = (valor ?? '').trim();
+  if (texto.isEmpty) return 'Escribe la calle y el número.';
+  if (texto.length < 5) return 'Escribe al menos 5 caracteres.';
+  if (texto.length > 120) return 'Escribe como máximo 120 caracteres.';
+  return null;
+}
+
+/// Referencia de la dirección: puede quedar vacía; máximo 200 caracteres.
+String? validarReferencia(String? valor) {
+  if ((valor ?? '').trim().length > 200) {
+    return 'La referencia admite hasta 200 caracteres.';
+  }
+  return null;
+}
