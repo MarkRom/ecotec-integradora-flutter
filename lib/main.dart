@@ -4,11 +4,12 @@ import 'screens/inicio_screen.dart';
 import 'services/api_territorial.dart';
 import 'services/base_datos.dart';
 import 'services/cache_local.dart';
+import 'services/clientes_repositorio.dart';
 import 'services/favoritos_repositorio.dart';
 import 'services/servicios.dart';
 
 Future<void> main() async {
-  // Abro la base antes de dibujar: la caché y los favoritos la necesitan.
+  // Abro la base antes de dibujar: la caché, los favoritos y los clientes la necesitan.
   WidgetsFlutterBinding.ensureInitialized();
   final db = await BaseDatos.abrir();
   final cache = CacheLocal(db);
@@ -18,6 +19,7 @@ Future<void> main() async {
         api: ApiTerritorial(cache: cache),
         cache: cache,
         favoritos: FavoritosRepositorio(db),
+        clientes: ClientesRepositorio(db),
       ),
     ),
   );
