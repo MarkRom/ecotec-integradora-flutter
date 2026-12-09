@@ -2,6 +2,16 @@
 
 App Android en Flutter para pequeños negocios que venden por WhatsApp o Instagram y entregan a domicilio. Guarda a cada cliente con su dirección y su ubicación oficial (provincia, cantón y parroquia), los agrupa por zona para armar las entregas del día y comparte la dirección completa con el motorizado.
 
+## Pruébela en línea, sin instalar nada
+
+**Teléfono Android en línea: <https://android.custronix.com>**
+
+Armé un emulador Android en una máquina virtual de mi computador, con la última versión de la app instalada. Se abre en el navegador y se maneja con el mouse y el teclado.
+
+Profesor, puede entrar con su correo de ECOTEC: escribe el correo y le llega un código de un solo uso. Los pasos están en [Cómo probar la app](#cómo-probar-la-app-para-el-docente).
+
+Si prefiere instalarla en un teléfono, el APK está en [Releases](https://github.com/MarkRom/ecotec-integradora-flutter/releases/latest).
+
 ## El problema
 
 Un emprendimiento pequeño anota las direcciones en el chat o en un cuaderno. Cada pedido vuelve a preguntar "¿a dónde le envío?", la dirección llega mal escrita ("Quito", "UIO", "Inaquito") y armar la ruta del día por sectores se vuelve un enredo.
@@ -127,7 +137,7 @@ Es el emulador oficial de Android corriendo en una máquina virtual de mi comput
 
 ### Cómo probar la app (para el docente)
 
-1. Entrar a <https://android.custronix.com> e ingresar con su correo. Llega un código de un solo uso.
+1. Entrar a <https://android.custronix.com> e ingresar con su correo de ECOTEC. Llega un código de un solo uso.
 2. Pulsar "Abrir el teléfono". La pantalla del teléfono aparece en el navegador.
 3. Tocar con el clic del mouse. Para escribir con el teclado del computador, activar el botón del teclado en la barra lateral (el panel "? Ayuda" explica cada botón).
 4. Abrir la app "Clientes y entregas" si no está abierta.
