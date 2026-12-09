@@ -41,6 +41,10 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+          # Guardo la caché de Gradle entre ejecuciones. Sin ella cada commit
+          # baja todo de Maven Central, que a veces responde 429 (demasiadas
+          # descargas) y el APK falla aunque el código esté bien.
+          cache: gradle
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
         with:
           channel: stable
