@@ -230,8 +230,8 @@ Si la petición falla por falta de red y hay una copia, uso la copia aunque sea 
 2. Flutter, "Persist data with SQLite": <https://docs.flutter.dev/cookbook/persistence/sqlite>
 3. sqflite, ejemplo de migración con `onUpgrade`: <https://github.com/tekartik/sqflite/blob/master/sqflite/doc/migration_example.md>
 4. Paquete sqflite_common_ffi (base en memoria para pruebas): <https://pub.dev/packages/sqflite_common_ffi>
-5. MDN, cabecera `ETag`: <https://developer.mozilla.org/es/docs/Web/HTTP/Headers/ETag>
-6. MDN, cabecera `If-None-Match`: <https://developer.mozilla.org/es/docs/Web/HTTP/Headers/If-None-Match>
+5. MDN, cabecera `ETag`: <https://developer.mozilla.org/es/docs/Web/HTTP/Reference/Headers/ETag>
+6. MDN, cabecera `If-None-Match` (solo en inglés): <https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/If-None-Match>
 7. RFC 9110, sección 15.4.5 (304 Not Modified): <https://www.rfc-editor.org/rfc/rfc9110.html#section-15.4.5>
 
 ## Colaboración
@@ -245,7 +245,7 @@ Pendiente.
 ## Enlaces
 
 - Emulador para probar la app: <https://android.custronix.com>
-- APK: Pendiente (se publica en Releases con la etiqueta `v1.0.0`).
+- APK: <https://github.com/MarkRom/ecotec-integradora-flutter/releases/latest>
 - API: <https://prog-movil.custronix.com/api/territorial/v1/salud>
 - Código de la API: <https://forge.custronix.com/ecotec/api-territorial>
 
