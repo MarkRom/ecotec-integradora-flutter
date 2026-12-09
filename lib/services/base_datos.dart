@@ -3,12 +3,12 @@ import 'package:sqflite/sqflite.dart';
 
 /// Abre `explorador.db`, la base local de la app.
 ///
-/// Tiene dos tablas: `cache_respuestas`, con la última respuesta de cada URL
-/// y su ETag, y `favoritos`. La fábrica y la ruta se pueden cambiar para que
+/// Tiene tres tablas: `cache_respuestas`, con la última respuesta de cada URL
+/// y su ETag, `favoritos` y `clientes`. La fábrica y la ruta se pueden cambiar para que
 /// las pruebas usen sqflite_common_ffi con una base en memoria.
 class BaseDatos {
   static const nombreArchivo = 'explorador.db';
-  static const version = 1;
+  static const version = 2;
 
   static Future<Database> abrir({
     DatabaseFactory? fabrica,
@@ -18,7 +18,11 @@ class BaseDatos {
     final destino = ruta ?? p.join(await f.getDatabasesPath(), nombreArchivo);
     return f.openDatabase(
       destino,
-      options: OpenDatabaseOptions(version: version, onCreate: _crear),
+      options: OpenDatabaseOptions(
+        version: version,
+        onCreate: _crear,
+        onUpgrade: _actualizar,
+      ),
     );
   }
 
@@ -42,5 +46,34 @@ class BaseDatos {
         creado INTEGER
       )
     ''');
+    await _crearClientes(db);
   }
+
+  /// La versión 1 solo tenía la caché y los favoritos. Quien ya la instaló
+  /// (como mi emulador) no pasa por `onCreate`, así que le agrego la tabla
+  /// `clientes` aquí. No borro nada: sus favoritos y su caché siguen.
+  static Future<void> _actualizar(
+    Database db,
+    int versionAnterior,
+    int versionNueva,
+  ) async {
+    if (versionAnterior < 2) await _crearClientes(db);
+  }
+
+  /// Las fechas son milisegundos. `ruta` va en texto para verla sin red.
+  static Future<void> _crearClientes(Database db) => db.execute('''
+    CREATE TABLE clientes (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      nombre TEXT NOT NULL,
+      telefono TEXT NOT NULL,
+      calle TEXT NOT NULL,
+      referencia TEXT,
+      division_id TEXT NOT NULL,
+      codigo TEXT,
+      ruta TEXT NOT NULL,
+      estado TEXT NOT NULL,
+      creado INTEGER NOT NULL,
+      actualizado INTEGER NOT NULL
+    )
+  ''');
 }
