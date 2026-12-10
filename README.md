@@ -12,6 +12,16 @@ Profesor, puede entrar con su correo de ECOTEC: escribe el correo y le llega un 
 
 Si prefiere instalarla en un teléfono, el APK está en [Releases](https://github.com/MarkRom/ecotec-integradora-flutter/releases/latest).
 
+## Una API propia
+
+**Código y documentación de la API: <https://forge.custronix.com/ecotec/api-territorial>**
+
+Los países, provincias, cantones y parroquias que usa la app salen de una API REST que armé para este proyecto. La hice porque REST Countries ya no funciona en su versión libre y ninguna API gratuita trae las parroquias de Ecuador.
+
+Tiene Ecuador completo con el clasificador oficial del INEC 2026, Estados Unidos con datos del Census Bureau y el resto del mundo con Countries States Cities Database. Se puede probar en el navegador, por ejemplo con las provincias de Ecuador: <https://prog-movil.custronix.com/api/territorial/v1/paises/EC/divisiones>
+
+Las consultas y cómo está hecha están en [La API](#la-api).
+
 ## El problema
 
 Un emprendimiento pequeño anota las direcciones en el chat o en un cuaderno. Cada pedido vuelve a preguntar "¿a dónde le envío?", la dirección llega mal escrita ("Quito", "UIO", "Inaquito") y armar la ruta del día por sectores se vuelve un enredo.
