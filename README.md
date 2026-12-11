@@ -260,7 +260,20 @@ Pull Requests recibidos y sus autores: Pendiente.
 
 ## Uso de IA
 
-Pendiente.
+| Campo | Respuesta del estudiante |
+|---|---|
+| Nombre del estudiante | Marco Giovanny Romero Villagómez |
+| ¿Usó IA en esta actividad? | Sí |
+| Herramienta(s) y versión | Claude (Anthropic) con el modelo Claude Sonet y Claude Haiku. OpenCode con Qwen 3.6 27B |
+| Partes del trabajo en que la usó | Planificación de la App, Código Base, pruebas automáticas de la aplicación para detectar errores. Investigación. |
+| Para qué la usó | Para proponer ideas de enfoque, generar el código a partir de mis indicaciones, explicar errores para entender que necesito cambiar. |
+| 2 o 3 instrucciones (prompts) principales que escribió | “Necesito planificar la estructura de una aplicación en Flutter, he investigado los ejemplos de API que se pueden usar de api y quiero la estructura y los pasos a realizar para montar usando la infraestructura que he creado en el vps Oracle, Vamos a usar mi equipo cnx-work para las pruebas con la vm montada que ya existe” “El api no está trayendo las parroquias de forma adecuada, el código que escribí presenta un error en la consulta, envio el log de error al parecer cometí un error en las llamadas revisalo e indicame cual es el error y que debo corregir y como lo evito en  las demás llamadas” |
+| Qué modificó, corrigió o descartó de lo que generó la IA | Descarté las primeras ideas porque eran muy simples en su enfoque y elegí la libreta de clientes y entregas. En la investigación descarte el uso de una API de pago porque no era pública y no demostrable para mis compañero y docente. Descarté código de api que intentaba hacer un api muy extenso y me enfoqué en hacer una más simple con niveles de detalles para Ecuador únicamente. |
+| Archivos o commits donde hay código asistido por IA | Código de lib/ y test/ en MarkRom/ecotec-integradora-flutter. |
+
+Declaro que la información anterior es verdadera, que entiendo y puedo explicar todo el código y contenido que entrego, y que el trabajo refleja mi propio aprendizaje. Acepto que el docente verifique mi autoría.
+
+Fecha: 11/12/2026
 
 ## Enlaces
 
