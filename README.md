@@ -8,7 +8,7 @@ App Android en Flutter para pequeños negocios que venden por WhatsApp o Instagr
 
 Armé un emulador Android en una máquina virtual de mi computador, con la última versión de la app instalada. Se abre en el navegador y se maneja con el mouse y el teclado.
 
-Profesor, puede entrar con su correo de ECOTEC: escribe el correo y le llega un código de un solo uso. Los pasos están en [Cómo probar la app](#cómo-probar-la-app-para-el-docente).
+Profesor, puede entrar con su correo de ECOTEC (`gr*****@ecotec.edu.ec`): escribe el correo y le llega un código de un solo uso. Mis compañeros de equipo entran con el correo que me dieron; la lista está en [El emulador](#el-emulador). Los pasos están en [Cómo probar la app](#cómo-probar-la-app-para-el-docente).
 
 Si prefiere instalarla en un teléfono, el APK está en [Releases](https://github.com/MarkRom/ecotec-integradora-flutter/releases/latest).
 
@@ -143,11 +143,18 @@ Código y documentación de la API: <https://forge.custronix.com/ecotec/api-terr
 
 Para que se pueda probar la app sin instalar nada, tengo un teléfono Android de prueba en línea: <https://android.custronix.com>
 
-Es el emulador oficial de Android corriendo en una máquina virtual de mi computador, con la última versión de la app instalada. Su pantalla se transmite al navegador con [ws-scrcpy](https://github.com/NetrisTV/ws-scrcpy), un proyecto de software libre, y se maneja con el mouse y el teclado. La entrada está protegida: solo pasan los correos que yo autorizo.
+Es el emulador oficial de Android corriendo en una máquina virtual de mi computador, con la última versión de la app instalada. Su pantalla se transmite al navegador con [ws-scrcpy](https://github.com/NetrisTV/ws-scrcpy), un proyecto de software libre, y se maneja con el mouse y el teclado. La entrada está protegida: solo pasan los correos que yo autorizo, y a cada uno le llega un código de un solo uso.
+
+Correos autorizados (aquí van tapados porque el repositorio es público):
+
+- Docente: su correo de ECOTEC (`gr*****@ecotec.edu.ec`).
+- Johana Barragán: su correo personal (`jo*****@hotmail.com`).
+
+Si alguien del equipo necesita entrar con otro correo, me lo pasa y lo agrego.
 
 ### Cómo probar la app (para el docente)
 
-1. Entrar a <https://android.custronix.com> e ingresar con su correo de ECOTEC. Llega un código de un solo uso.
+1. Entrar a <https://android.custronix.com> e ingresar con su correo de ECOTEC (`gr*****@ecotec.edu.ec`). Llega un código de un solo uso.
 2. Pulsar "Abrir el teléfono". La pantalla del teléfono aparece en el navegador.
 3. Tocar con el clic del mouse. Para escribir con el teclado del computador, activar el botón del teclado en la barra lateral (el panel "? Ayuda" explica cada botón).
 4. Abrir la app "Clientes y entregas" si no está abierta.
