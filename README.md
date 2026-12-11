@@ -36,7 +36,7 @@ En la app la ubicación no se escribe, se elige en listas: Ecuador › Pichincha
 | Usuario de GitHub | MarkRom |
 | Asignatura | Programación para Dispositivos Móviles (Programación IV), Universidad Ecotec |
 | Docente | Gregorio Cruz |
-| Colaboradores | Pendiente. |
+| Colaboradores | Karen Constante ([Karensoporte](https://github.com/Karensoporte)) y Marco Males ([mmalesecotec](https://github.com/mmalesecotec)) |
 
 ## Capturas
 
