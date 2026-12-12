@@ -78,4 +78,23 @@ void main() {
 
     expect(agregados, 1);
   });
+
+  testWidgets('el resumen cuenta pendientes y zonas sin importar el filtro', (
+    tester,
+  ) async {
+    await _mostrar(
+      tester,
+      todos: _clientes,
+      porEntregar: 3,
+      filtro: Cliente.entregado,
+    );
+
+    expect(find.text('Por entregar: 3 en 2 zonas'), findsOneWidget);
+  });
+
+  testWidgets('sin pendientes el resumen dice ninguno', (tester) async {
+    await _mostrar(tester, todos: [_clientes.first], filtro: null);
+
+    expect(find.text('Por entregar: ninguno'), findsOneWidget);
+  });
 }
