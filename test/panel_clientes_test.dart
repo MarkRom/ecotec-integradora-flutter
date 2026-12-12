@@ -1,0 +1,81 @@
+import 'package:explorador_territorial/models/cliente.dart';
+import 'package:explorador_territorial/widgets/panel_clientes.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+
+Cliente _cliente(
+  String nombre,
+  String divisionId,
+  String ruta, {
+  String estado = Cliente.porEntregar,
+}) => Cliente(
+  nombre: nombre,
+  telefono: '0991234567',
+  calle: 'Calle 1',
+  divisionId: divisionId,
+  ruta: ruta,
+  estado: estado,
+  creado: DateTime(2026, 12, 1),
+  actualizado: DateTime(2026, 12, 1),
+);
+
+const _quito = 'Distrito Metropolitano de Quito, Pichincha';
+const _guayaquil = 'Guayaquil, Guayaquil, Guayas';
+
+// Ordenados por ruta, como los entrega el repositorio.
+final _clientes = [
+  _cliente(
+    'José Núñez',
+    'EC-170102',
+    'Carcelén, Quito, $_quito',
+    estado: Cliente.entregado,
+  ),
+  _cliente('María López', 'EC-170112', 'Iñaquito, Quito, $_quito'),
+  _cliente('Carlos Mendoza', 'EC-170112', 'Iñaquito, Quito, $_quito'),
+  _cliente('Rosa Mariño', 'EC-090114', 'Ximena, $_guayaquil'),
+];
+
+Future<void> _mostrar(
+  WidgetTester tester, {
+  required List<Cliente> todos,
+  int porEntregar = 0,
+  String? filtro = Cliente.porEntregar,
+  ValueChanged<String?>? alCambiarFiltro,
+  ValueChanged<Cliente>? alAbrir,
+  VoidCallback? alAgregar,
+}) {
+  return tester.pumpWidget(
+    MaterialApp(
+      home: Scaffold(
+        body: PanelClientes(
+          todos: todos,
+          porEntregar: porEntregar,
+          filtro: filtro,
+          alCambiarFiltro: alCambiarFiltro ?? (_) {},
+          alAbrir: alAbrir ?? (_) {},
+          alAgregar: alAgregar ?? () {},
+        ),
+      ),
+    ),
+  );
+}
+
+void main() {
+  testWidgets('sin clientes invita a agregar el primero', (tester) async {
+    var agregados = 0;
+    await _mostrar(tester, todos: [], alAgregar: () => agregados++);
+
+    expect(
+      find.text(
+        'Todavía no tienes clientes. '
+        'Agrega el primero para armar tus entregas.',
+      ),
+      findsOneWidget,
+    );
+    expect(find.textContaining('Por entregar:'), findsNothing);
+
+    await tester.tap(find.text('Agregar el primer cliente'));
+
+    expect(agregados, 1);
+  });
+}
