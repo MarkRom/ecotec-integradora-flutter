@@ -148,4 +148,22 @@ void main() {
 
     expect(abierto?.nombre, 'María López');
   });
+
+  testWidgets('avisa cuando no hay entregas hechas', (tester) async {
+    final pendientes = _clientes.where((c) => !c.estaEntregado).toList();
+    await _mostrar(
+      tester,
+      todos: pendientes,
+      porEntregar: 3,
+      filtro: Cliente.entregado,
+    );
+
+    expect(find.text('Todavía no hay entregas hechas.'), findsOneWidget);
+  });
+
+  testWidgets('avisa cuando no hay entregas pendientes', (tester) async {
+    await _mostrar(tester, todos: [_clientes.first]);
+
+    expect(find.text('No hay entregas pendientes.'), findsOneWidget);
+  });
 }
