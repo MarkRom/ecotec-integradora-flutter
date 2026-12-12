@@ -50,6 +50,7 @@ Pestaña "Clientes":
 
 - Lista de clientes agrupada por zona (parroquia y cantón), con cuántos hay en cada una y un resumen: "Por entregar: 5 en 3 zonas".
 - Filtro por estado: por entregar, entregados o todos.
+- Búsqueda por nombre o teléfono, sin distinguir mayúsculas ni tildes. Se combina con el filtro por estado.
 - Formulario para crear y editar un cliente, con validaciones: nombre de 3 a 60 caracteres, celular de Ecuador (10 dígitos que empiezan con 09; acepta espacios y guiones al escribir), calle de 5 a 120 caracteres, referencia opcional de hasta 200 y ubicación obligatoria hasta el último nivel.
 - Ubicación en cascada desde la API: país › provincia › cantón › parroquia, y parroquia urbana cuando la hay. Cada lista se llena con lo elegido en la anterior.
 - Detalle del cliente: marcar entregado o por entregar, compartir la dirección (WhatsApp o lo que tenga el teléfono), copiarla, editar y eliminar con confirmación.
