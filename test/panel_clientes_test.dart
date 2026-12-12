@@ -97,4 +97,55 @@ void main() {
 
     expect(find.text('Por entregar: ninguno'), findsOneWidget);
   });
+
+  testWidgets('el filtro Entregados oculta los pendientes', (tester) async {
+    await _mostrar(
+      tester,
+      todos: _clientes,
+      porEntregar: 3,
+      filtro: Cliente.entregado,
+    );
+
+    expect(find.text('José Núñez'), findsOneWidget);
+    expect(find.text('María López'), findsNothing);
+    expect(find.text('Rosa Mariño'), findsNothing);
+  });
+
+  testWidgets('Todos muestra cada cliente bajo su zona', (tester) async {
+    await _mostrar(tester, todos: _clientes, porEntregar: 3, filtro: null);
+
+    for (final c in _clientes) {
+      expect(find.text(c.nombre), findsOneWidget);
+    }
+    expect(find.text('Iñaquito, Quito'), findsOneWidget);
+    expect(find.text('Ximena, Guayaquil'), findsOneWidget);
+  });
+
+  testWidgets('elegir otro estado avisa el filtro nuevo', (tester) async {
+    String? elegido = Cliente.porEntregar;
+    await _mostrar(
+      tester,
+      todos: _clientes,
+      porEntregar: 3,
+      alCambiarFiltro: (filtro) => elegido = filtro,
+    );
+
+    await tester.tap(find.text('Entregados'));
+
+    expect(elegido, Cliente.entregado);
+  });
+
+  testWidgets('tocar una tarjeta abre ese cliente', (tester) async {
+    Cliente? abierto;
+    await _mostrar(
+      tester,
+      todos: _clientes,
+      porEntregar: 3,
+      alAbrir: (cliente) => abierto = cliente,
+    );
+
+    await tester.tap(find.text('María López'));
+
+    expect(abierto?.nombre, 'María López');
+  });
 }
