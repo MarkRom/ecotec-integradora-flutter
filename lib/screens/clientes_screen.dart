@@ -1,8 +1,10 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../models/cliente.dart';
 import '../services/servicios.dart';
 import '../utils/errores.dart';
+import '../utils/hoja_de_ruta.dart';
 import '../widgets/boton_abrir_pantalla.dart';
 import '../widgets/panel_clientes.dart';
 import '../widgets/vista_carga.dart';
@@ -57,12 +59,31 @@ class _ClientesScreenState extends State<ClientesScreen> {
   void _abrir(Cliente cliente) =>
       _ir(ClienteScreen(servicios: widget.servicios, clienteId: cliente.id!));
 
+  /// Comparte el texto con todas las entregas pendientes, agrupadas por zona.
+  Future<void> _compartirHojaDeRuta() async {
+    try {
+      final todos = await widget.servicios.clientes.listar();
+      await SharePlus.instance.share(
+        ShareParams(text: construirHojaDeRuta(todos)),
+      );
+    } catch (error) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(mensajeDeError(error))));
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Clientes y entregas'),
         actions: [
+          IconButton(
+            tooltip: 'Compartir hoja de ruta',
+            icon: const Icon(Icons.route),
+            onPressed: _compartirHojaDeRuta,
+          ),
           BotonAbrirPantalla(
             tooltip: 'Acerca de',
             icono: Icons.info_outline,
