@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../models/cliente.dart';
+import '../utils/busqueda_clientes.dart';
+import 'campo_busqueda_clientes.dart';
 import 'filtro_estado_clientes.dart';
 import 'lista_clientes_agrupada.dart';
 import 'resumen_entregas.dart';
@@ -15,6 +17,8 @@ class PanelClientes extends StatelessWidget {
     required this.porEntregar,
     required this.filtro,
     required this.alCambiarFiltro,
+    required this.busqueda,
+    required this.alBuscar,
     required this.alAbrir,
     required this.alAgregar,
   });
@@ -27,6 +31,10 @@ class PanelClientes extends StatelessWidget {
   /// Null muestra todos.
   final String? filtro;
   final ValueChanged<String?> alCambiarFiltro;
+
+  /// Texto escrito en el buscador; vacío muestra todos.
+  final String busqueda;
+  final ValueChanged<String> alBuscar;
   final ValueChanged<Cliente> alAbrir;
   final VoidCallback alAgregar;
 
@@ -50,17 +58,21 @@ class PanelClientes extends StatelessWidget {
         .map((c) => c.divisionId)
         .toSet()
         .length;
-    final visibles = todos
-        .where((c) => filtro == null || c.estado == filtro)
-        .toList();
+    final visibles = buscarClientes(
+      todos.where((c) => filtro == null || c.estado == filtro).toList(),
+      busqueda,
+    );
     return Column(
       children: [
         ResumenEntregas(porEntregar: porEntregar, zonas: zonas),
+        CampoBusquedaClientes(alCambiar: alBuscar),
         FiltroEstadoClientes(filtro: filtro, alCambiar: alCambiarFiltro),
         Expanded(
           child: visibles.isEmpty
               ? VistaVacia(
-                  mensaje: filtro == Cliente.entregado
+                  mensaje: busqueda.trim().isNotEmpty
+                      ? 'Ningún cliente coincide con "${busqueda.trim()}".'
+                      : filtro == Cliente.entregado
                       ? 'Todavía no hay entregas hechas.'
                       : 'No hay entregas pendientes.',
                 )

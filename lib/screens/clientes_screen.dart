@@ -36,6 +36,7 @@ class _ClientesScreenState extends State<ClientesScreen> {
 
   // Null muestra todos.
   String? _filtro = Cliente.porEntregar;
+  String _busqueda = '';
 
   Future<_Datos> _leer() async {
     final repositorio = widget.servicios.clientes;
@@ -112,6 +113,8 @@ class _ClientesScreenState extends State<ClientesScreen> {
             porEntregar: datos.conteo[Cliente.porEntregar] ?? 0,
             filtro: _filtro,
             alCambiarFiltro: (filtro) => setState(() => _filtro = filtro),
+            busqueda: _busqueda,
+            alBuscar: (texto) => setState(() => _busqueda = texto),
             alAbrir: _abrir,
             alAgregar: _nuevo,
           );
