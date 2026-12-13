@@ -43,7 +43,16 @@ class _ClientesScreenState extends State<ClientesScreen> {
     return _Datos(todos, await repositorio.contarPorEstado());
   }
 
-  void _recargar() => setState(() => _datos = _leer());
+  void _recargar() {
+    setState(() => _datos = _leer());
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text('Lista de clientes actualizada'),
+        duration: Duration(seconds: 2),
+      ),
+    );
+  }
 
   /// Abre otra pantalla y, al volver, recarga: pude crear, editar o borrar.
   Future<void> _ir(Widget pantalla) async {
@@ -83,6 +92,11 @@ class _ClientesScreenState extends State<ClientesScreen> {
             tooltip: 'Compartir hoja de ruta',
             icon: const Icon(Icons.route),
             onPressed: _compartirHojaDeRuta,
+          ),
+          IconButton(
+            tooltip: 'Actualizar clientes',
+            onPressed: _recargar,
+            icon: const Icon(Icons.refresh),
           ),
           BotonAbrirPantalla(
             tooltip: 'Acerca de',
