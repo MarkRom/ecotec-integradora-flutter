@@ -77,5 +77,40 @@ void main() {
       final texto = construirHojaDeRuta([_cliente('Ana', referencia: '  ')]);
       expect(texto, isNot(contains('Referencia')));
     });
+
+    test('dentro de una zona ordena por fecha de creación', () {
+      final texto = construirHojaDeRuta([
+        _cliente('Zoe', minuto: 3),
+        _cliente('Ana', minuto: 2),
+        _cliente('Luis', minuto: 1),
+      ]);
+      expect(texto, contains('1. Luis'));
+      expect(texto, contains('2. Ana'));
+      expect(texto, contains('3. Zoe'));
+    });
+
+    test('separa parroquias con el mismo nombre en cantones distintos', () {
+      final texto = construirHojaDeRuta([
+        _cliente('Ana', ruta: 'San Antonio, Quito, Pichincha'),
+        _cliente('Luis', ruta: 'San Antonio, Ibarra, Imbabura'),
+      ]);
+      expect(texto, contains('2 entregas en 2 zonas'));
+      expect(texto, contains('📍 San Antonio, Ibarra (1)'));
+      expect(texto, contains('📍 San Antonio, Quito (1)'));
+    });
+
+    test('una ruta de un solo nivel queda como zona', () {
+      final texto = construirHojaDeRuta([_cliente('Ana', ruta: 'Adjuntas')]);
+      expect(texto, contains('📍 Adjuntas (1)'));
+    });
+
+    test('no cambia el orden de la lista que recibe', () {
+      final clientes = [
+        _cliente('Ana', minuto: 2),
+        _cliente('Luis', minuto: 1),
+      ];
+      construirHojaDeRuta(clientes);
+      expect(clientes.map((c) => c.nombre), ['Ana', 'Luis']);
+    });
   });
 }
