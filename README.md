@@ -149,6 +149,7 @@ Correos autorizados (aquí van tapados porque el repositorio es público):
 
 - Docente: su correo de ECOTEC (`gr*****@ecotec.edu.ec`).
 - Johana Barragán: su correo personal (`jo*****@hotmail.com`).
+- Karen Constante: su correo personal (`ka*****@gmail.com`).
 
 Si alguien del equipo necesita entrar con otro correo, me lo pasa y lo agrego.
 
