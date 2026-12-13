@@ -79,7 +79,7 @@ En toda la app:
 
 La navegación usa `Navigator` y los datos pasan por el constructor. El estado se maneja con `setState` y `FutureBuilder`.
 
-El código está dividido en widgets. Las pantallas solo cargan los datos, guardan el estado y arman la vista con widgets de `lib/widgets/`; ninguna pasa de 135 líneas.
+El código está dividido en widgets. Las pantallas solo cargan los datos, guardan el estado y arman la vista con widgets de `lib/widgets/`; ninguna pasa de 136 líneas.
 
 ```
 lib/
