@@ -36,7 +36,7 @@ En la app la ubicación no se escribe, se elige en listas: Ecuador › Pichincha
 | Usuario de GitHub | MarkRom |
 | Asignatura | Programación para Dispositivos Móviles (Programación IV), Universidad Ecotec |
 | Docente | Gregorio Cruz |
-| Colaboradores | Karen Constante ([Karensoporte](https://github.com/Karensoporte)), Johana Barragán ([jbarragan1981](https://github.com/jbarragan1981)) y Marco Males ([mmalesecotec](https://github.com/mmalesecotec)) |
+| Colaboradores | Karen Constante ([Karensoporte](https://github.com/Karensoporte)) y Johana Barragán ([jbarragan1981](https://github.com/jbarragan1981)) |
 
 ## Capturas
 
@@ -264,7 +264,12 @@ Si la petición falla por falta de red y hay una copia, uso la copia aunque sea 
 
 ## Colaboración
 
-Pull Requests recibidos y sus autores: Pendiente.
+Pull Requests recibidos y sus autores:
+
+- [#8 Compartir la hoja de ruta de entregas por zona](https://github.com/MarkRom/ecotec-integradora-flutter/pull/8), de Johana Barragán ([jbarragan1981](https://github.com/jbarragan1981)), con el issue #9. Lo uní el 12 de diciembre de 2026.
+- [#7 Mejorar el seguimiento y la actualización de clientes](https://github.com/MarkRom/ecotec-integradora-flutter/pull/7), de Karen Constante ([Karensoporte](https://github.com/Karensoporte)), con el issue #6. Lo uní el 13 de diciembre de 2026, después de resolver en su rama el conflicto con el #8.
+
+Pull Requests que envié: [#14 en app_clima](https://github.com/jbarragan1981/app_clima/pull/14) (Johana Barragán) y [#5 en repositoriokarencons_ecotec](https://github.com/Karensoporte/repositoriokarencons_ecotec/pull/5) (Karen Constante).
 
 ## Uso de IA
 
