@@ -42,7 +42,7 @@ class _ClientesScreenState extends State<ClientesScreen> {
     final todos = await repositorio.listar();
     return _Datos(todos, await repositorio.contarPorEstado());
   }
-  
+
   void _recargar() {
     setState(() => _datos = _leer());
 
@@ -53,6 +53,7 @@ class _ClientesScreenState extends State<ClientesScreen> {
       ),
     );
   }
+
   /// Abre otra pantalla y, al volver, recarga: pude crear, editar o borrar.
   Future<void> _ir(Widget pantalla) async {
     await Navigator.push(

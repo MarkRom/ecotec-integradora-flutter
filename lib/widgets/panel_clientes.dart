@@ -53,44 +53,44 @@ class PanelClientes extends StatelessWidget {
     final visibles = todos
         .where((c) => filtro == null || c.estado == filtro)
         .toList();
-        final entregados = todos.where((c) => c.estaEntregado).length;
-        final totalClientes = todos.length;
-        final progreso = entregados / totalClientes;
-        final porcentaje = (progreso * 100).round();
-        return Column(
-          children: [
-            ResumenEntregas(porEntregar: porEntregar, zonas: zonas),
+    final entregados = todos.where((c) => c.estaEntregado).length;
+    final totalClientes = todos.length;
+    final progreso = entregados / totalClientes;
+    final porcentaje = (progreso * 100).round();
+    return Column(
+      children: [
+        ResumenEntregas(porEntregar: porEntregar, zonas: zonas),
 
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      const Text(
-                        'Progreso de entregas',
-                        style: TextStyle(fontWeight: FontWeight.bold),
-                      ),
-                      Text('$porcentaje%'),
-                    ],
+                  const Text(
+                    'Progreso de entregas',
+                    style: TextStyle(fontWeight: FontWeight.bold),
                   ),
-                  const SizedBox(height: 8),
-                  LinearProgressIndicator(
-                    value: progreso,
-                    minHeight: 8,
-                    borderRadius: BorderRadius.circular(10),
-                    color: Colors.green,
-                    backgroundColor: Colors.grey.shade300,
-                  ),
-                  const SizedBox(height: 6),
-                  Text('$entregados de $totalClientes clientes entregados'),
+                  Text('$porcentaje%'),
                 ],
               ),
-            ),
+              const SizedBox(height: 8),
+              LinearProgressIndicator(
+                value: progreso,
+                minHeight: 8,
+                borderRadius: BorderRadius.circular(10),
+                color: Colors.green,
+                backgroundColor: Colors.grey.shade300,
+              ),
+              const SizedBox(height: 6),
+              Text('$entregados de $totalClientes clientes entregados'),
+            ],
+          ),
+        ),
 
-            FiltroEstadoClientes(filtro: filtro, alCambiar: alCambiarFiltro),
+        FiltroEstadoClientes(filtro: filtro, alCambiar: alCambiarFiltro),
         Expanded(
           child: visibles.isEmpty
               ? VistaVacia(
