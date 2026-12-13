@@ -3,7 +3,7 @@ description: "Explorador de países, provincias y ciudades"
 publish_to: 'none' # Evita publicar el paquete en pub.dev por error
 
 # version: nombre+número de compilación; en Android son versionName y versionCode.
-version: 1.0.0+1
+version: 1.1.0+2
 
 environment:
   sdk: ^3.14.0
